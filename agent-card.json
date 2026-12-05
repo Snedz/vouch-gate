@@ -1,0 +1,8 @@
+{
+  "name": "deadline-guard",
+  "description": "A deadline-accountability agent: it queues or recommends time-critical actions, and a verified human remains accountable for any sign, pay, or submit.",
+  "version": "0.1.0",
+  "registrations": [],
+  "concordium_badge": "unverified",
+  "trust_model": "human-in-the-loop; badge proves a person is accountable, never who"
+}

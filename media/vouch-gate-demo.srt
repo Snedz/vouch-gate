@@ -1,0 +1,51 @@
+1
+00:00:00,000 --> 00:00:09,000
+Problem: agents now pay and sign for each other. Most can't show that an accountable human is behind them.
+
+2
+00:00:09,000 --> 00:00:22,000
+Live read-only census (2026-12-05T08:51 UTC). 16 of 40 would fail a payment check.
+
+3
+00:00:22,000 --> 00:00:33,000
+Real read-only call: testnet node via Concordium's hosted Agent Registry MCP server.
+
+4
+00:00:33,000 --> 00:00:47,000
+Registry found, Active, card hash matches, badge valid. ALLOW.
+
+5
+00:00:47,000 --> 00:00:59,000
+payTo is the counterparty's on-chain agentWallet. Vouch Gate never holds keys or signs.
+
+6
+00:00:59,000 --> 00:01:12,000
+Card 404s, hash mismatch, no badge. DENY before a single CCD moves.
+
+7
+00:01:12,000 --> 00:01:23,000
+Trusted counterparty, but 20 CCD is over our 5 CCD cap: a verified human approves via a Concordium proof request.
+
+8
+00:01:23,000 --> 00:01:34,000
+Our own rule (Deadline Guard classifier): money, ID and signatures need a verified human.
+
+9
+00:01:34,000 --> 00:01:45,000
+Pins the on-chain card hash; revokes trust if it changes, the card drifts, or the agent is revoked. Card changes in the last 24h also need a human.
+
+10
+00:01:45,000 --> 00:01:57,000
+Every decision is hash-chained. Edit one line and verify-log shows where it broke.
+
+11
+00:01:57,000 --> 00:02:07,000
+One command, no keys, no wallet: re-runs the live testnet checks and verifies the log chain.
+
+12
+00:02:07,000 --> 00:02:20,000
+Read-only today. Registering Vouch Gate's own agent needs its owner's testnet account to sign.
+
+13
+00:02:20,000 --> 00:02:33,000
+Honest status: no live payment yet; the badges seen on testnet come from its test identity provider.

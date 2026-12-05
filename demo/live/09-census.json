@@ -1,0 +1,456 @@
+{
+  "network": "testnet",
+  "registry_total": 1766,
+  "offset": 1726,
+  "at": "2026-12-05T08:51:36+00:00",
+  "stats": {
+    "sampled": 40,
+    "active": 30,
+    "has_uri": 37,
+    "card_fetched": 37,
+    "hash_match": 33,
+    "badge_valid": 24
+  },
+  "agents": [
+    {
+      "token_id": 1726,
+      "badge": "JyP9XUPBKKFFfuT9d642p",
+      "badge_valid": true,
+      "hash_match": true,
+      "issues": []
+    },
+    {
+      "token_id": 1727,
+      "badge": "JyP9XVUfFLkBW2gvawy7p",
+      "badge_valid": true,
+      "hash_match": true,
+      "issues": []
+    },
+    {
+      "token_id": 1728,
+      "badge": "JyP9XWa9BNF7L9viB5kAm",
+      "badge_valid": false,
+      "hash_match": false,
+      "issues": [
+        {
+          "severity": "error",
+          "field": "metadata_hash",
+          "message": "card SHA-256 does not match the on-chain metadata_hash",
+          "expected": "5e5777f7f7fbe6d862234bffa0d08b06228c145e5a859c4ec8df3f0963bc981c",
+          "actual": "6335a833863cb83955efbd476698c4f8a0b6a2af02d705c23e5bc63e5bb18bdd"
+        },
+        {
+          "severity": "error",
+          "field": "tokenAddress",
+          "message": "badge short form does not match the on-chain token address",
+          "expected": "JyP9XWa9BNF7L9viB5kAm",
+          "actual": "JyP9XVUfFLkBW2gvawy7p"
+        }
+      ]
+    },
+    {
+      "token_id": 1729,
+      "badge": "JyP9XXfd7Pk3AHAXGmMNv",
+      "badge_valid": false,
+      "hash_match": false,
+      "issues": [
+        {
+          "severity": "error",
+          "field": "metadata_hash",
+          "message": "card SHA-256 does not match the on-chain metadata_hash",
+          "expected": "ded4d48394163c01a987c186b331ec5e764b8b5d0b96d3598186717e74281102",
+          "actual": "669b16e905ff1c4a605ad907990013000c7382dbe950db33321b8c93802762d1"
+        },
+        {
+          "severity": "error",
+          "field": "tokenAddress",
+          "message": "badge short form does not match the on-chain token address",
+          "expected": "JyP9XXfd7Pk3AHAXGmMNv",
+          "actual": "JyP9XZraySjtpXe4bLvY9"
+        }
+      ]
+    },
+    {
+      "token_id": 1730,
+      "badge": "JyP9XYm73RExzQQDKK1cg",
+      "badge_valid": true,
+      "hash_match": true,
+      "issues": []
+    },
+    {
+      "token_id": 1731,
+      "badge": "JyP9XZraySjtpXe4bLvY9",
+      "badge_valid": true,
+      "hash_match": true,
+      "issues": []
+    },
+    {
+      "token_id": 1732,
+      "badge": "JyP9Xax4uUEpeespa3Knp",
+      "badge_valid": false,
+      "hash_match": false,
+      "issues": [
+        {
+          "severity": "error",
+          "field": "metadata_hash",
+          "message": "card SHA-256 does not match the on-chain metadata_hash",
+          "expected": "ce8107a78914a262dec48ef515d43a830eff3f6f8016e5176be40f2bf2731003",
+          "actual": "669b16e905ff1c4a605ad907990013000c7382dbe950db33321b8c93802762d1"
+        },
+        {
+          "severity": "error",
+          "field": "tokenAddress",
+          "message": "badge short form does not match the on-chain token address",
+          "expected": "JyP9Xax4uUEpeespa3Knp",
+          "actual": "JyP9XZraySjtpXe4bLvY9"
+        }
+      ]
+    },
+    {
+      "token_id": 1733,
+      "badge": "JyP9Xc3YqVjkUn7cUUoQs",
+      "badge_valid": false,
+      "hash_match": false,
+      "issues": [
+        {
+          "severity": "error",
+          "field": "metadata_hash",
+          "message": "card SHA-256 does not match the on-chain metadata_hash",
+          "expected": "92f5a2ed1a5bf355501f0d3ae71bf2a08f6ae7e6e4af866eefefa0f95c7802b1",
+          "actual": "f85753a42ada1ec5e9413fc6ffbfdb3f9f3886d179c139a62beed2b4a9275b78"
+        },
+        {
+          "severity": "error",
+          "field": "tokenAddress",
+          "message": "badge short form does not match the on-chain token address",
+          "expected": "JyP9Xc3YqVjkUn7cUUoQs",
+          "actual": "JyP9Xd92mXEgJuMPfuCTQ"
+        }
+      ]
+    },
+    {
+      "token_id": 1734,
+      "badge": "JyP9Xd92mXEgJuMPfuCTQ",
+      "badge_valid": true,
+      "hash_match": true,
+      "issues": []
+    },
+    {
+      "token_id": 1735,
+      "badge": "JyP9XeEWhYjc92bBNKjMS",
+      "badge_valid": true,
+      "hash_match": true,
+      "issues": []
+    },
+    {
+      "token_id": 1736,
+      "badge": "JyP9XfKzdaEXy9pwJCxzN",
+      "badge_valid": false,
+      "hash_match": false,
+      "issues": [
+        {
+          "severity": "error",
+          "field": "status",
+          "message": "agent is not Active on chain",
+          "expected": "Active",
+          "actual": "Revoked"
+        },
+        {
+          "severity": "error",
+          "field": "agent_uri",
+          "message": "no agent_uri set on chain \u2014 the agent has no card to check",
+          "expected": "an https URL to the agent card"
+        }
+      ]
+    },
+    {
+      "token_id": 1737,
+      "badge": "JyP9XgRUZbjToH4jT4L6h",
+      "badge_valid": false,
+      "hash_match": true,
+      "issues": [
+        {
+          "severity": "error",
+          "field": "status",
+          "message": "agent is not Active on chain",
+          "expected": "Active",
+          "actual": "Revoked"
+        }
+      ]
+    },
+    {
+      "token_id": 1738,
+      "badge": "JyP9XhWxVdEPdQJT8Y7C5",
+      "badge_valid": false,
+      "hash_match": true,
+      "issues": [
+        {
+          "severity": "error",
+          "field": "status",
+          "message": "agent is not Active on chain",
+          "expected": "Active",
+          "actual": "Revoked"
+        }
+      ]
+    },
+    {
+      "token_id": 1739,
+      "badge": "JyP9XicSRejKTXYJTJY8D",
+      "badge_valid": false,
+      "hash_match": true,
+      "issues": [
+        {
+          "severity": "error",
+          "field": "status",
+          "message": "agent is not Active on chain",
+          "expected": "Active",
+          "actual": "Revoked"
+        }
+      ]
+    },
+    {
+      "token_id": 1740,
+      "badge": "JyP9XjhvMgEFHen2nUqjV",
+      "badge_valid": true,
+      "hash_match": true,
+      "issues": []
+    },
+    {
+      "token_id": 1741,
+      "badge": "JyP9XkoQHhjB7n1rU8zeW",
+      "badge_valid": false,
+      "hash_match": true,
+      "issues": [
+        {
+          "severity": "error",
+          "field": "status",
+          "message": "agent is not Active on chain",
+          "expected": "Active",
+          "actual": "Revoked"
+        }
+      ]
+    },
+    {
+      "token_id": 1742,
+      "badge": "JyP9XmttDjE6wuFaoSvNd",
+      "badge_valid": true,
+      "hash_match": true,
+      "issues": []
+    },
+    {
+      "token_id": 1743,
+      "badge": "JyP9XnzN9kj2n2VRFEmPK",
+      "badge_valid": false,
+      "hash_match": true,
+      "issues": [
+        {
+          "severity": "error",
+          "field": "status",
+          "message": "agent is not Active on chain",
+          "expected": "Active",
+          "actual": "Revoked"
+        }
+      ]
+    },
+    {
+      "token_id": 1744,
+      "badge": "JyP9Xp5r5nDxc9jAWE18N",
+      "badge_valid": false,
+      "hash_match": false,
+      "issues": [
+        {
+          "severity": "error",
+          "field": "agent_uri",
+          "message": "no agent_uri set on chain \u2014 the agent has no card to check",
+          "expected": "an https URL to the agent card"
+        }
+      ]
+    },
+    {
+      "token_id": 1745,
+      "badge": "JyP9XqBL1oitSGxxpE5hW",
+      "badge_valid": true,
+      "hash_match": true,
+      "issues": []
+    },
+    {
+      "token_id": 1746,
+      "badge": "JyP9XrGowqDpGQCjxDtr9",
+      "badge_valid": false,
+      "hash_match": true,
+      "issues": [
+        {
+          "severity": "error",
+          "field": "status",
+          "message": "agent is not Active on chain",
+          "expected": "Active",
+          "actual": "Revoked"
+        }
+      ]
+    },
+    {
+      "token_id": 1747,
+      "badge": "JyP9XsNHsrik6XSVVLhuY",
+      "badge_valid": false,
+      "hash_match": true,
+      "issues": [
+        {
+          "severity": "error",
+          "field": "status",
+          "message": "agent is not Active on chain",
+          "expected": "Active",
+          "actual": "Revoked"
+        }
+      ]
+    },
+    {
+      "token_id": 1748,
+      "badge": "JyP9XtTmotDfvegFx7Xu3",
+      "badge_valid": false,
+      "hash_match": true,
+      "issues": [
+        {
+          "severity": "error",
+          "field": "status",
+          "message": "agent is not Active on chain",
+          "expected": "Active",
+          "actual": "Revoked"
+        }
+      ]
+    },
+    {
+      "token_id": 1749,
+      "badge": "JyP9XuZFjuibkmv33gFeY",
+      "badge_valid": true,
+      "hash_match": true,
+      "issues": []
+    },
+    {
+      "token_id": 1750,
+      "badge": "JyP9XvejfwDXau9pp6Tw5",
+      "badge_valid": false,
+      "hash_match": false,
+      "issues": [
+        {
+          "severity": "error",
+          "field": "agent_uri",
+          "message": "no agent_uri set on chain \u2014 the agent has no card to check",
+          "expected": "an https URL to the agent card"
+        }
+      ]
+    },
+    {
+      "token_id": 1751,
+      "badge": "JyP9XwkDbxiTR2PgV2FFf",
+      "badge_valid": false,
+      "hash_match": true,
+      "issues": [
+        {
+          "severity": "error",
+          "field": "status",
+          "message": "agent is not Active on chain",
+          "expected": "Active",
+          "actual": "Revoked"
+        }
+      ]
+    },
+    {
+      "token_id": 1752,
+      "badge": "JyP9XxqhXzDPF9dTU6DMi",
+      "badge_valid": true,
+      "hash_match": true,
+      "issues": []
+    },
+    {
+      "token_id": 1753,
+      "badge": "JyP9XywBU1iK5GsB1Dcuo",
+      "badge_valid": true,
+      "hash_match": true,
+      "issues": []
+    },
+    {
+      "token_id": 1754,
+      "badge": "JyP9Y12fQ3DEuQ6wU3Qn1",
+      "badge_valid": true,
+      "hash_match": true,
+      "issues": []
+    },
+    {
+      "token_id": 1755,
+      "badge": "JyP9Y289L4iAjXLjRALLU",
+      "badge_valid": true,
+      "hash_match": true,
+      "issues": []
+    },
+    {
+      "token_id": 1756,
+      "badge": "JyP9Y3DdG6D6ZeaatWkc6",
+      "badge_valid": true,
+      "hash_match": true,
+      "issues": []
+    },
+    {
+      "token_id": 1757,
+      "badge": "JyP9Y4K7C7i2PmpLt1py3",
+      "badge_valid": true,
+      "hash_match": true,
+      "issues": []
+    },
+    {
+      "token_id": 1758,
+      "badge": "JyP9Y5Qb89CxDu47DkiM8",
+      "badge_valid": true,
+      "hash_match": true,
+      "issues": []
+    },
+    {
+      "token_id": 1759,
+      "badge": "JyP9Y6W54Aht42HrfuxK5",
+      "badge_valid": true,
+      "hash_match": true,
+      "issues": []
+    },
+    {
+      "token_id": 1760,
+      "badge": "JyP9Y7bYzCCot9XfimVwT",
+      "badge_valid": true,
+      "hash_match": true,
+      "issues": []
+    },
+    {
+      "token_id": 1761,
+      "badge": "JyP9Y8h2vDhjiGmW2EXYP",
+      "badge_valid": true,
+      "hash_match": true,
+      "issues": []
+    },
+    {
+      "token_id": 1762,
+      "badge": "JyP9Y9nWrFCfYQ1FZHK7G",
+      "badge_valid": true,
+      "hash_match": true,
+      "issues": []
+    },
+    {
+      "token_id": 1763,
+      "badge": "JyP9YAsznGhbNXF2XfUQg",
+      "badge_valid": true,
+      "hash_match": true,
+      "issues": []
+    },
+    {
+      "token_id": 1764,
+      "badge": "JyP9YByUiJCXCeUrenQEL",
+      "badge_valid": true,
+      "hash_match": true,
+      "issues": []
+    },
+    {
+      "token_id": 1765,
+      "badge": "JyP9YD4xeKhT2micPYUpL",
+      "badge_valid": true,
+      "hash_match": true,
+      "issues": []
+    }
+  ]
+}

@@ -1,0 +1,63 @@
+{
+  "action": "sign",
+  "counterparty": "1726",
+  "verdict": "NEEDS_HUMAN",
+  "codes": [
+    "HUMAN_REQUIRED"
+  ],
+  "reasons": [
+    "tier 3 checks passed (sign)",
+    "our side: action 'submit' requires verified human badge"
+  ],
+  "tier": 3,
+  "human_proof_request": {
+    "type": "VerificationRequestV1",
+    "context": {
+      "type": "VerificationRequestV1",
+      "nonce": "MU6sJse7WdPEgmAS3Mbe3g==",
+      "connection_id": "deadline-guard-1796461146",
+      "context_string": "deadline-guard-age-residency-proof",
+      "requested_context": [
+        "block_hash_of_anchor_transaction",
+        "resource_id_of_requester"
+      ]
+    },
+    "claims": [
+      {
+        "attributes": "CountryOfResidency",
+        "values": [
+          "US",
+          "CA"
+        ]
+      },
+      {
+        "attributes": "Nationality",
+        "values": [
+          "US"
+        ]
+      }
+    ],
+    "anchored": false
+  },
+  "evidence": {
+    "token_id": 1726,
+    "badge": "JyP9XUPBKKFFfuT9d642p",
+    "owner": "478a1QXRis8i7J7uSV9TPjMPM47oUGgPC6bw5GPCRJf4DWwS1P",
+    "agent_wallet": "478a1QXRis8i7J7uSV9TPjMPM47oUGgPC6bw5GPCRJf4DWwS1P",
+    "agent_uri": "https://raw.githubusercontent.com/cipherhouse-hq/concordium-trusted-agent/0e1a271/agent-card.json",
+    "status": "Active",
+    "on_chain_hash": "1b6569cac292c4791060df08fb0c7cdd879f44ebd8451a4ffd2d421693cee0bf",
+    "card_sha256": "1b6569cac292c4791060df08fb0c7cdd879f44ebd8451a4ffd2d421693cee0bf",
+    "registry_found": true,
+    "active": true,
+    "card_fetched": true,
+    "hash_matches": true,
+    "badge_valid": true,
+    "issues": [],
+    "events": 5,
+    "recent_changes": [],
+    "network": "testnet",
+    "checked_at": "2026-12-05T08:59:06+00:00"
+  },
+  "log": "92bd33ea3594bbdd66b09de2130f4b6b8110492f1dc1d15792b161bfd29b614e"
+}

@@ -1,0 +1,18 @@
+{
+  "node": {
+    "network": "testnet",
+    "node_url": "https://grpc.testnet.concordium.com:20000",
+    "latest_block_height": 51700990,
+    "latest_block_hash": "58a6f176039936f0bba1914290d206104beb7e6a67628df5d481549a1518b1fb",
+    "indexer_url": "http://127.0.0.1:4400"
+  },
+  "indexer": {
+    "sync_height": 51700990,
+    "chain_height": 51700990,
+    "chain_block_hash": "58a6f176039936f0bba1914290d206104beb7e6a67628df5d481549a1518b1fb",
+    "lag_blocks": 0,
+    "last_synced_at": "2026-12-05T08:58:56.144+00:00",
+    "agents": 1766,
+    "agent_events": 9057
+  }
+}

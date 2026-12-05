@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Deadline Guard — Trusted Agent Demo</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 800px; margin: 2rem auto; padding: 0 1rem; line-height: 1.6; }
+    h1, h2, h3 { color: #333; }
+    .stub { background: #fff3e0; border: 1px solid #ffb74d; border-radius: 4px; padding: 1rem; margin: 1rem 0; }
+    .step { margin: 2rem 0; padding: 1rem; border: 1px solid #e0e0e0; border-radius: 6px; }
+    .step.pass { border-color: #48a69d; background: #e0f2f1; }
+    .step.warn { border-color: #f6e05e; background: #fffde7; }
+    .step.fail { border-color: #e76f51; background: #ffebee; }
+    .env-input { padding: 0.5rem; font-size: 1rem; }
+    .btn { padding: 0.5rem 1rem; background: #1976d2; color: white; border: none; border-radius: 4px; cursor: pointer; font-size: 1rem; }
+    .btn:disabled { background: #777; cursor: not-allowed; }
+    code { background: #f0f0f0; padding: 0.2rem 0.4rem; border-radius: 3px; }
+    .flow-diagram { display: flex; justify-content: center; gap: 2rem; margin: 2rem 0; }
+    .flow-node { background: #e3eafc; padding: 0.5rem 1rem; border-radius: 20px; font-size: 0.85rem; }
+    .flow-edge { color: #90caf9; font-size: 0.7rem; }
+  </style>
+</head>
+<body>
+  <h1>Deadline Guard — Trusted Agent Demo</h1>
+
+  <p><em>A trusted agent for the Concordium Trusted Agents hackathon.</em></p>
+
+  <section class="step">
+    <h2>1. Provide a Founder Testnet Address</h2>
+    <p>Enter your Concordium testnet account address (base58) to enable chain queries and the full flow.</p>
+    <input type="text" id="founderAccount" class="env-input" placeholder="e.g. AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAM" />
+    <button class="btn" onclick="loadAccount()">Load Address</button>
+    <p id="account-status">Awaiting founder testnet address</p>
+  </section>
+
+  <section class="step" id="step-classifier" hidden>
+    <h2>2. Deadline Classification</h2>
+    <p>Enter a deadline JSON row (or use the example below):</p>
+    <pre style="background:#f8f8f8; padding:1rem; border-radius:4; margin:1rem 0;">
+{ "name": "submit-paper", "close_et": "2026-12-10T23:59:00Z", "action": "submit" }
+</pre>
+    <textarea id="deadlineJson" class="env-input" rows="3">
+{ "name": "submit-paper", "close_et": "2026-12-10T23:59:00Z", "action": "submit" }
+</textarea>
+    <button class="btn" onclick="runClassifier()">Classify Deadline</button>
+    <div id="classifier-result" hidden></div>
+  </section>
+
+  <section class="step" id="step-card" hidden>
+    <h2>3. ERC-8004 Agent Card</h2>
+    <p>The agent card is written locally. The <code>concordium_badge</code> stays <code>unverified</code> until the founder completes Identity Provider verification.</p>
+    <pre style="background:#f8f8f8; padding:1rem; border-radius:4; overflow-x:auto; margin:1rem 0;" id="card-output">
+Loading card…
+</pre>
+  </section>
+
+  <section class="step" id="step-vp" hidden>
+    <h2>4. Verifiable Presentation (Identity Proof) Request</h2>
+    <p>Before any sign/pay/submit, the founder must produce a Verifiable Presentation (VP) proving age/residency. This VP request is built with the official Concordium SDK format.</p>
+    <pre style="background:#f8f8f8; padding:1rem; border-radius:4; overflow-x:auto; margin:1rem 0;" id="vp-output">
+Loading VP request…
+</pre>
+    <p><small>VP claims requested: CountryOfResidency, Nationality</small></p>
+  </section>
+
+  <section class="step" id="step-registry" hidden>
+    <h2>5. Agent Registry Registration Payload</h2>
+    <p>Sign-ready CIS-8004 registration payload. The founder's wallet signs and submits; the agent never holds private keys.</p>
+    <pre style="background:#f8f8f8; padding:1rem; border-radius:4; overflow-x:auto; margin:1rem 0;" id="registry-output">
+Loading registration payload…
+</pre>
+  </section>
+
+  <section class="step" id="step-x402" hidden>
+    <h2>6. x402 Payment Request (Exact Scheme, Concordium)</h2>
+    <p>x402 exact-payment requirements for the Concordium network. Amount in microCCD. The founder's wallet signs the sponsored transaction.</p>
+    <pre style="background:#f8f8f8; padding:1rem; border-radius:4; overflow-x:auto; margin:1rem 0;" id="x402-output">
+Loading x402 payment request…
+</pre>
+  </section>
+
+  <section class="step" id="step-receipts" hidden>
+    <h2>7. x402 Receipts (Local Record)</h2>
+    <p>Local JSONL receipt file recording what the agent would have paid. No on-chain transaction was sent.</p>
+    <pre style="background:#f8f8f8; padding:1rem; border-radius:4; overflow-x:auto; margin:1rem 0;" id="receipt-output">
+Loading receipts…
+</pre>
+  </section>
+
+  <hr/>
+
+  <section class="flow-diagram">
+    <div class="flow-node">deadline JSON → classifier</div>
+    <div class="flow-edge">→</div>
+    <div class="flow-node">needs-verified-human? → YES</div>
+    <div class="flow-edge">→</div>
+    <div class="flow-node">VP request (age/residency proof)</div>
+    <div class="flow-edge">→</div>
+    <div class="flow-node">founder signs & submits (wallet)</div>
+    <div class="flow-edge">→</div>
+    <div class="flow-node">Agent Registry registration (CIS-8004)</div>
+    <div class="flow-edge">→</div>
+    <div class="flow-node">x402 payment (exact scheme, CCD)</div>
+    <div class="flow-edge">→</div>
+    <div class="flow-node">Agent Card anchored on-chain</div>
+  </section>
+
+  <script>
+    // --- Account loading ---
+    function loadAccount() {
+      const input = document.getElementById('founderAccount').value;
+      const status = document.getElementById('account-status');
+      if (!input) {
+        status.textContent = 'Please enter an address';
+        return;
+      }
+      status.textContent = `Founder address: ${input}`;
+
+      // Enable all steps
+      enableSteps(true);
+
+      // Pre-fill and load each step
+      loadClassifier();
+    }
+
+    function enableSteps(enabled) {
+      const steps = ['step-card', 'step-vp', 'step-registry', 'step-x402', 'step-receipts'];
+      steps.forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.hidden = !enabled;
+      });
+    }
+
+    // --- Classifier ---
+    async function runClassifier() {
+      const txt = document.getElementById('deadlineJson').value;
+      let deadline;
+      try {
+        deadline = JSON.parse(txt);
+      } catch (e) {
+        alert('Invalid JSON');
+        return;
+      }
+
+      // Call the Python backend via a simple fetch to a data URI approach:
+      // We'll just use the built classify_deadline logic inline for the demo.
+      const action = (deadline.action || '').toLowerCase();
+      const close = deadline.close_et || '';
+      let status, reason;
+
+      // Simple classification logic (mirrors deadline_guard.py)
+      if (action === 'register') {
+        status = 'needs-verified-human';
+        reason = 'register action always requires verified human (founder ID step)';
+      } else if (action === 'submit' || action === 'pay') {
+        status = 'needs-verified-human'; // badge unverified by default
+        reason = `action '${action}' requires verified human badge`;
+      } else {
+        status = 'needs-verified-human';
+        reason = `unknown action '${action}'`;
+      }
+
+      showClassifierResult(status, reason);
+    }
+
+    function showClassifierResult(status, reason) {
+      const div = document.getElementById('classifier-result');
+      div.hidden = false;
+      div.innerHTML = `<strong>Status:</strong> ${status}<br/><strong>Reason:</strong> ${reason}`;
+      div.style.borderLeft = `4px ${status === 'agent-ok' ? '#48a69d' : '#e76f51'} solid`;
+
+      // Show/hide next steps
+      if (status === 'agent-ok') {
+        document.getElementById('step-card').hidden = false;
+        document.getElementById('step-vp').hidden = false;
+      } else {
+        document.getElementById('step-vp').hidden = false;
+      }
+    }
+
+    // --- Agent Card ---
+    function loadCard() {
+      fetch('/src/agent_card.py')  // not a real endpoint; we embed the output
+      .then(() => {/* fallback */})
+      .finally(() => renderCard('<pre>Use: python src/agent_card.py</pre>'));
+    }
+
+    function renderCard(html) {
+      document.getElementById('card-output').innerHTML = html;
+    }
+
+    // --- VP Request (Concordium SDK format) ---
+    function loadVpRequest() {
+      // Build the VP request using the SDK structure.
+      // In a real wallet, the founder would use:
+      //   VerificationRequestV1.claimsBuilder().addCountryOfResidency().addNationality()
+      //   VerificationRequestV1.createAndAnchor(grpcClient, context, claims)
+      const vp = {
+        type: "VerificationRequestV1",
+        context: {
+          type: "VerificationRequestV1",
+          nonce: b64(16),
+          connection_id: "deadline-guard-" + Date.now(),
+          context_string: "deadline-guard-age-residency-proof",
+          requested_context: ["block_hash_of_anchor_transaction", "resource_id_of_requester"]
+        },
+        claims: {
+          country_of_residency: ["US", "CA"],  // prover must prove residency in approved countries
+          nationality: "US"                     // optional
+        }
+      };
+      renderVp(JSON.stringify(vp, null, 2));
+    }
+
+    function renderVp(html) {
+      document.getElementById('vp-output').innerHTML = html;
+    }
+
+    // Helper: base64 encode in the browser
+    function b64(buf) {
+      // Simplified — in reality use the SDK
+      return String.fromCharCode(...new Uint8Array(buf))
+    }
+
+    // --- Registration Payload ---
+    function loadRegistrationPayload() {
+      // Sign-ready payload (stub) — the founder's wallet signs and submits
+      const payload = {
+        network: "ccd:4221332d34e1694168c2a0c0b3fd0f27",
+        sender: document.getElementById('founderAccount').value || "placeholder-owner-account",
+        token_address: "pending",
+        agent_uri: "https://deadline-guard.example.com/agent-card.json",
+        metadata_hash_hex: "0" * 64,
+        parameter_bytes: "0x" + "00" * 32,
+        note: "Founder's wallet signs and submits this to the Concordium network."
+      };
+      renderPayload(JSON.stringify(payload, null, 2));
+    }
+
+    function renderPayload(html) {
+      document.getElementById('registry-output').innerHTML = html;
+    }
+
+    // --- x402 Payment Request ---
+    function loadX402Request() {
+      const payload = {
+        requirements: {
+          scheme: "exact",
+          network: "ccd:4221332d34e1694168c2a0c0b3fd0f27",
+          amount: "1000000",     // 1 CCD in microCCD
+          asset: "CCD",
+          payTo: "placeholder-recipient",
+          maxTimeoutSeconds: 60,
+          extra: { feePayer: "facilitator-sponsor-placeholder" }
+        },
+        payment_payload: {
+          signedTransaction: {
+            header: { sender: "placeholder-recipient", nonce: null, timestamp: Math.floor(Date.now()/1000) },
+            body: { transfer: { amount: "1000000", receiver: "placeholder-recipient", asset: "CCD" } },
+            proofs: []  // sponsor signature slot left empty (fee payer covers)
+          }
+        },
+        note: "STUB: Founder's wallet signs a V1 sponsored transaction."
+      };
+      renderX402(JSON.stringify(payload, null, 2));
+    }
+
+    function renderX402(html) {
+      document.getElementById('x402-output').innerHTML = html;
+    }
+
+    // --- Receipts ---
+    function loadReceipts() {
+      // Show that a local JSONL receipt was recorded
+      renderReceipts("Recorded 1 stub receipt to x402-receipts.jsonl (no on-chain tx).");
+    }
+
+    function renderReceipts(html) {
+      document.getElementById('receipt-output').innerHTML = html;
+    }
+
+    // --- Initial setup ---
+    document.getElementById('founderAccount').focus();
+  </script>
+</body>
+</html>

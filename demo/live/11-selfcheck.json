@@ -1,0 +1,17 @@
+{
+  "at": "2026-12-05T08:59:17+00:00",
+  "block_height": 51700997,
+  "all_pass": true,
+  "checks": {
+    "testnet_node_live": true,
+    "badged_agent_pay_allowed": true,
+    "unbadged_agent_pay_denied": true,
+    "sign_needs_human": true,
+    "decision_log_chain_ok": true
+  },
+  "log": {
+    "ok": true,
+    "entries": 5,
+    "head": "10816bbb2ed923a576609900b66271a594aca2bf0bfa9c1aeac824247c0c4b78"
+  }
+}

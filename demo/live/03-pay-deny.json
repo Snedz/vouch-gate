@@ -1,0 +1,56 @@
+{
+  "action": "pay",
+  "counterparty": "0",
+  "verdict": "DENY",
+  "codes": [
+    "CARD_HASH_MISMATCH",
+    "BADGE_INVALID"
+  ],
+  "reasons": [
+    "agent card does not match on-chain SHA-256 (drift or tamper)",
+    "no valid Verified-by-Concordium badge: no accountable human behind it"
+  ],
+  "tier": 2,
+  "evidence": {
+    "token_id": 0,
+    "badge": "JyP9TtQC3HCNrTYR3sc2T",
+    "owner": "3dt3UMPzRASZndjmKpSWgCP2HhmoxZrgs8FDPtZjNHZzj13hhB",
+    "agent_wallet": "3dt3UMPzRASZndjmKpSWgCP2HhmoxZrgs8FDPtZjNHZzj13hhB",
+    "agent_uri": "https://tippingservice.co.uk/agents/quiet_ledger_63/.well-known/agent-card.json",
+    "status": "Active",
+    "on_chain_hash": "e1299b4e1de23375342f4d2de6d19858d5d02217b4a87a526aa06deb539fc1fc",
+    "card_sha256": "02e5e21b20fa7d11728ee897e357554d35c45a3decd25f1eeaad398273f5e5aa",
+    "registry_found": true,
+    "active": true,
+    "card_fetched": false,
+    "hash_matches": false,
+    "badge_valid": false,
+    "issues": [
+      {
+        "severity": "error",
+        "field": "card_fetch",
+        "message": "card URL did not return HTTP 200",
+        "expected": "200",
+        "actual": "404"
+      },
+      {
+        "severity": "error",
+        "field": "metadata_hash",
+        "message": "card SHA-256 does not match the on-chain metadata_hash",
+        "expected": "e1299b4e1de23375342f4d2de6d19858d5d02217b4a87a526aa06deb539fc1fc",
+        "actual": "02e5e21b20fa7d11728ee897e357554d35c45a3decd25f1eeaad398273f5e5aa"
+      },
+      {
+        "severity": "error",
+        "field": "badge",
+        "message": "card carries no Concordium badge \u2014 neither the A2A extension (capabilities.extensions[uri=\u2026/concordium-badge/v1]) nor a legacy top-level `concordium` block",
+        "expected": "a concordium-badge extension in capabilities.extensions"
+      }
+    ],
+    "events": 2,
+    "recent_changes": [],
+    "network": "testnet",
+    "checked_at": "2026-12-05T08:59:03+00:00"
+  },
+  "log": "ad0ae31b0f18f22a7b4518230a6250ddbb1b17966356b644a921852fa4890936"
+}

@@ -1,0 +1,21 @@
+__pycache__/
+.pytest_cache/
+logs/
+media/frames/
+FOUNDER_WALLET_STEPS.md
+*.bak*
+README.md.bak*
+.env*
+*.key
+*.pem
+# internal ops notes (stay local, never in the public repo)
+SPEC_LOCK.md
+SUBMISSION.md
+kaizen/
+BUILD_TASK*.md
+DECISION.md
+FIELD_ANSWERS.md
+FOUNDER_ONLY.md
+STATUS.md
+RESEARCH.md
+push_public.sh
