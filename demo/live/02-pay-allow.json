@@ -26,7 +26,7 @@
     "events": 5,
     "recent_changes": [],
     "network": "testnet",
-    "checked_at": "2026-12-05T08:59:02+00:00"
+    "checked_at": "2026-12-05T09:13:02+00:00"
   },
   "x402_unsigned": {
     "scheme": "exact",
@@ -36,9 +36,12 @@
     "payTo": "478a1QXRis8i7J7uSV9TPjMPM47oUGgPC6bw5GPCRJf4DWwS1P",
     "maxTimeoutSeconds": 60,
     "extra": {
-      "feePayer": "sponsor (facilitator co-signs; Protocol 10 sponsored transaction)"
+      "feePayer": "sponsor (facilitator co-signs; Protocol 10 sponsored transaction)",
+      "nonce": "972cc310be0554a3f7b721e40d51374b",
+      "validBefore": 1796462042,
+      "boundToCardHash": "1b6569cac292c4791060df08fb0c7cdd879f44ebd8451a4ffd2d421693cee0bf"
     },
     "note": "UNSIGNED. Vouch Gate never signs; the owner's wallet or a facilitator does."
   },
-  "log": "aca14df6e2b77c365448047dbedf66e2c491e50daa6c0653377bd191f95ee6fe"
+  "log": "a9baccb08a00883c96625c12d094793416f8e405ab95a6e749083b3f842d0df4"
 }

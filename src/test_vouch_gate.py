@@ -33,6 +33,7 @@ def test_pay_allowed_builds_unsigned_x402_to_onchain_wallet(tmp_path):
     x = out["x402_unsigned"]
     assert x["payTo"] == "WALLET" and x["amount"] == "500000" and x["network"].startswith("ccd:4221")
     assert "UNSIGNED" in x["note"]
+    assert len(x["extra"]["nonce"]) == 32 and x["extra"]["boundToCardHash"] == "aa" * 32 and x["extra"]["validBefore"] > 0
 
 
 def test_pay_denied_without_badge():

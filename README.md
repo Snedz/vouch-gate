@@ -15,7 +15,7 @@ Agents now pay for APIs and deal with other agents. A payment request alone does
 | `pay` | + valid Verified-by-Concordium badge, on-chain `agentWallet` | amount over the cap → `NEEDS_HUMAN` |
 | `sign` / `submit` | same as pay | always `NEEDS_HUMAN` (Deadline Guard rule: money, ID and signatures need a verified human) |
 
-- On `ALLOW` for `pay`, it builds an **unsigned** x402 `exact` payment requirement on testnet, `payTo` = the counterparty's on-chain `agentWallet`, fee sponsored. Vouch Gate never holds keys and never signs.
+- On `ALLOW` for `pay`, it builds an **unsigned** x402 `exact` payment requirement on testnet, `payTo` = the counterparty's on-chain `agentWallet`, fee sponsored, with a nonce, a 60 s `validBefore` and the card hash it was checked against (replay and time-of-check protection). Vouch Gate never holds keys and never signs.
 - Every decision goes into a **hash-chained log** (`verify-log` finds the exact line that was edited).
 - `pin` + `watch` keep a trust list: if a trusted agent's on-chain card hash changes, its hosted card drifts, its badge stops verifying, or it is revoked, trust is revoked.
 - It reads the agent's on-chain event history: a card, owner or wallet change in the last 24 h means a human approves before any pay or sign.
@@ -36,6 +36,7 @@ python3 vouch_gate.py check 0 --action pay --amount 0.5
 python3 vouch_gate.py pin 1726 && python3 vouch_gate.py watch
 python3 vouch_gate.py verify-log
 python3 vouch_gate.py census --limit 40
+python3 vouch_gate.py serve --port 8402               # local HTTP API: GET /v1/vouch/1726?action=pay&amount=0.5
 python3 vouch_gate.py selfcheck                      # reproduce every demo claim, live, read-only
 python3 -m pytest -q .                               # offline tests
 LIVE=1 python3 -m pytest -q test_vouch_gate.py -k live   # real read-only testnet call

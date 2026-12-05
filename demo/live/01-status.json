@@ -2,16 +2,16 @@
   "node": {
     "network": "testnet",
     "node_url": "https://grpc.testnet.concordium.com:20000",
-    "latest_block_height": 51700990,
-    "latest_block_hash": "58a6f176039936f0bba1914290d206104beb7e6a67628df5d481549a1518b1fb",
+    "latest_block_height": 51701410,
+    "latest_block_hash": "33ee01134b15f35902a8c84edebc3979568219b9e16731d3842f236bdc5053c0",
     "indexer_url": "http://127.0.0.1:4400"
   },
   "indexer": {
-    "sync_height": 51700990,
-    "chain_height": 51700990,
-    "chain_block_hash": "58a6f176039936f0bba1914290d206104beb7e6a67628df5d481549a1518b1fb",
+    "sync_height": 51701410,
+    "chain_height": 51701410,
+    "chain_block_hash": "33ee01134b15f35902a8c84edebc3979568219b9e16731d3842f236bdc5053c0",
     "lag_blocks": 0,
-    "last_synced_at": "2026-12-05T08:58:56.144+00:00",
+    "last_synced_at": "2026-12-05T09:12:56.144+00:00",
     "agents": 1766,
     "agent_events": 9057
   }

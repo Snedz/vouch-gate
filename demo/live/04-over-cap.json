@@ -14,8 +14,8 @@
     "type": "VerificationRequestV1",
     "context": {
       "type": "VerificationRequestV1",
-      "nonce": "qAgzJsRCNPREnXr6VUx4Vg==",
-      "connection_id": "deadline-guard-1796461144",
+      "nonce": "sWkBmQC7nGo96qKjX1Fvvw==",
+      "connection_id": "deadline-guard-1796461985",
       "context_string": "deadline-guard-age-residency-proof",
       "requested_context": [
         "block_hash_of_anchor_transaction",
@@ -57,7 +57,7 @@
     "events": 5,
     "recent_changes": [],
     "network": "testnet",
-    "checked_at": "2026-12-05T08:59:04+00:00"
+    "checked_at": "2026-12-05T09:13:05+00:00"
   },
-  "log": "784b4759edf5d35acf0c0e92e183c730189f3947feb37a53eb8ed0313e71a896"
+  "log": "5510c2f7ab16f330ac1cf1a1858539eeb0f1221b60bdd4c0a0eda3937d3268ec"
 }

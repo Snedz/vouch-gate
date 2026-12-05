@@ -175,6 +175,11 @@ def gate(reg: Registry, ref: str, action: str, amount_ccd: float = 0.0, log: Opt
             amount=str(int(round(amount_ccd * MICRO))), network=TESTNET_CAIP2, pay_to=ev["agent_wallet"],
             fee_payer="sponsor (facilitator co-signs; Protocol 10 sponsored transaction)")
         out["x402_unsigned"]["note"] = "UNSIGNED. Vouch Gate never signs; the owner's wallet or a facilitator does."
+        # replay protection + time-of-check binding: the requirement is only good for this decision
+        out["x402_unsigned"]["extra"].update({
+            "nonce": hashlib.sha256(f"{ev['badge']}|{ev['on_chain_hash']}|{ev['checked_at']}|{amount_ccd}".encode()).hexdigest()[:32],
+            "validBefore": int(time.time()) + 60,
+            "boundToCardHash": ev["on_chain_hash"]})
     if log is not None:
         out["log"] = log.append({"at": _now(), "action": action, "counterparty": ref, "verdict": d["verdict"],
                                  "codes": d.get("codes", []), "reasons": d["reasons"], "badge": ev["badge"], "card_sha256": ev["card_sha256"],
@@ -252,6 +257,33 @@ def selfcheck(reg: Registry, log_path: Path) -> Dict[str, Any]:
     return {"at": _now(), "block_height": st.get("latest_block_height"), "all_pass": all(checks.values()), "checks": checks, "log": lv}
 
 
+def serve(port: int = 8402, log_path: Path = Path("logs/decisions.jsonl")) -> None:
+    """Local HTTP API so other agents can call the gate: GET /v1/vouch/<ref>?action=pay&amount=0.5"""
+    from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+    from urllib.parse import urlparse, parse_qs
+    reg, log = Registry(), DecisionLog(log_path)
+
+    class H(BaseHTTPRequestHandler):
+        def do_GET(self):
+            u = urlparse(self.path); q = {k: v[0] for k, v in parse_qs(u.query).items()}
+            if u.path == "/healthz":
+                code, body = 200, {"ok": True}
+            elif u.path.startswith("/v1/vouch/"):
+                try:
+                    body = gate(reg, u.path.rsplit("/", 1)[1], q.get("action", "pay"), float(q.get("amount", 0)), log)
+                    code = 200
+                except Exception as e:
+                    code, body = 502, {"error": str(e)[:200]}
+            else:
+                code, body = 404, {"routes": ["/healthz", "/v1/vouch/<token_id|badge>?action=read|share_data|pay|sign&amount=CCD"]}
+            data = json.dumps(body, indent=2).encode()
+            self.send_response(code); self.send_header("content-type", "application/json"); self.end_headers(); self.wfile.write(data)
+
+        def log_message(self, *a):
+            pass
+    ThreadingHTTPServer(("127.0.0.1", port), H).serve_forever()
+
+
 def main(argv: Optional[List[str]] = None) -> int:
     p = argparse.ArgumentParser(prog="vouch-gate", description=__doc__.splitlines()[0])
     sub = p.add_subparsers(dest="cmd", required=True)
@@ -270,6 +302,8 @@ def main(argv: Optional[List[str]] = None) -> int:
     v.add_argument("--log", default="logs/decisions.jsonl")
     sc = sub.add_parser("selfcheck", help="reproduce the demo claims live, read-only, no keys")
     sc.add_argument("--log", default="logs/decisions.jsonl")
+    sv = sub.add_parser("serve", help="local HTTP API for other agents")
+    sv.add_argument("--port", type=int, default=8402); sv.add_argument("--log", default="logs/decisions.jsonl")
     cs = sub.add_parser("census", help="registry health over real testnet agents")
     cs.add_argument("--limit", type=int, default=40); cs.add_argument("--offset", type=int, default=-1)
     a = p.parse_args(argv)
@@ -284,6 +318,8 @@ def main(argv: Optional[List[str]] = None) -> int:
         out = watch(reg, Path(a.trust), DecisionLog(Path(a.log)))
     elif a.cmd == "verify-log":
         out = DecisionLog(Path(a.log)).verify()
+    elif a.cmd == "serve":
+        serve(a.port, Path(a.log)); return 0
     elif a.cmd == "selfcheck":
         out = selfcheck(reg, Path(a.log))
     else:

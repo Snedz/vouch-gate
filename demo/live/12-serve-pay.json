@@ -1,0 +1,47 @@
+{
+  "action": "pay",
+  "counterparty": "1726",
+  "verdict": "ALLOW",
+  "codes": [],
+  "reasons": [
+    "tier 2 checks passed (pay)",
+    "0.5 CCD within 5.0 CCD cap"
+  ],
+  "tier": 2,
+  "evidence": {
+    "token_id": 1726,
+    "badge": "JyP9XUPBKKFFfuT9d642p",
+    "owner": "478a1QXRis8i7J7uSV9TPjMPM47oUGgPC6bw5GPCRJf4DWwS1P",
+    "agent_wallet": "478a1QXRis8i7J7uSV9TPjMPM47oUGgPC6bw5GPCRJf4DWwS1P",
+    "agent_uri": "https://raw.githubusercontent.com/cipherhouse-hq/concordium-trusted-agent/0e1a271/agent-card.json",
+    "status": "Active",
+    "on_chain_hash": "1b6569cac292c4791060df08fb0c7cdd879f44ebd8451a4ffd2d421693cee0bf",
+    "card_sha256": "1b6569cac292c4791060df08fb0c7cdd879f44ebd8451a4ffd2d421693cee0bf",
+    "registry_found": true,
+    "active": true,
+    "card_fetched": true,
+    "hash_matches": true,
+    "badge_valid": true,
+    "issues": [],
+    "events": 5,
+    "recent_changes": [],
+    "network": "testnet",
+    "checked_at": "2026-12-05T09:12:41+00:00"
+  },
+  "x402_unsigned": {
+    "scheme": "exact",
+    "network": "ccd:4221332d34e1694168c2a0c0b3fd0f27",
+    "amount": "500000",
+    "asset": "CCD",
+    "payTo": "478a1QXRis8i7J7uSV9TPjMPM47oUGgPC6bw5GPCRJf4DWwS1P",
+    "maxTimeoutSeconds": 60,
+    "extra": {
+      "feePayer": "sponsor (facilitator co-signs; Protocol 10 sponsored transaction)",
+      "nonce": "1fdb52dd4430f77cdf7eb58aff990a18",
+      "validBefore": 1796462021,
+      "boundToCardHash": "1b6569cac292c4791060df08fb0c7cdd879f44ebd8451a4ffd2d421693cee0bf"
+    },
+    "note": "UNSIGNED. Vouch Gate never signs; the owner's wallet or a facilitator does."
+  },
+  "log": "8cf318ca3ae27c5c6d18132654e233a46fb90c60b41fba0ba9ebc38bcb7ff37e"
+}
